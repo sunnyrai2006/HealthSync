@@ -1,0 +1,25 @@
+DENSENET121 THRESHOLD ANALYSIS
+==================================================
+
+Best threshold: 0.25
+Accuracy: 0.7394
+Precision: 0.7267
+Recall: 0.7301
+F1-score: 0.7284
+Specificity: 0.7481
+ROC-AUC: 0.8178
+Average Precision: 0.8326
+
+Confusion Matrix:
+[[1247  420]
+ [ 413 1117]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.75      0.75      0.75      1667
+    Abnormal       0.73      0.73      0.73      1530
+
+    accuracy                           0.74      3197
+   macro avg       0.74      0.74      0.74      3197
+weighted avg       0.74      0.74      0.74      3197

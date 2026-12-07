@@ -1,0 +1,48 @@
+{
+  "model_name": "EfficientNetB0",
+  "model_version": "eye_efficientnet_v2",
+  "input_size": [
+    128,
+    128
+  ],
+  "input_channels": 3,
+  "input_preprocessing": "RGB pixel values 0-255; Keras EfficientNet includes input rescaling.",
+  "labels": [
+    "N",
+    "D",
+    "G",
+    "C",
+    "A",
+    "H",
+    "M",
+    "O"
+  ],
+  "label_names": {
+    "N": "Normal",
+    "D": "Diabetic retinopathy",
+    "G": "Glaucoma",
+    "C": "Cataract",
+    "A": "Age-related macular degeneration",
+    "H": "Hypertensive retinopathy",
+    "M": "Myopia",
+    "O": "Other retinal conditions"
+  },
+  "output_activation": "sigmoid",
+  "task": "multi-label classification",
+  "default_threshold": 0.5,
+  "loss": "weighted binary cross-entropy",
+  "positive_weights": {
+    "N": 1.2510102987289429,
+    "D": 2.5129642486572266,
+    "G": 5.0,
+    "C": 5.0,
+    "A": 5.0,
+    "H": 5.0,
+    "M": 5.0,
+    "O": 5.0
+  },
+  "fine_tuning": "Last 30 EfficientNetB0 layers; BatchNormalization frozen.",
+  "validation_macro_f1_at_0_5": 0.45374817686243474,
+  "validation_micro_f1_at_0_5": 0.5269172932330827,
+  "note": "Research prototype only. Model outputs and thresholds are not clinically validated or confirmed diagnoses."
+}

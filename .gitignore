@@ -1,0 +1,33 @@
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+**/.venv/
+**/venv/
+**/env/
+**/liver_env/
+**/metabolic_env/
+**/*venv*/
+
+# React dependencies
+**/node_modules/
+**/dist/
+**/build/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Training temporary files
+**/runs/
+**/wandb/
+**/.ipynb_checkpoints/

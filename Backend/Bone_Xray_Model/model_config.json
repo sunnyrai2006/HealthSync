@@ -1,0 +1,19 @@
+{
+    "project_name": "AI-Based Multi-Disease Screening system",
+    "model_name": "DenseNet121",
+    "dataset": "Stanford MURA",
+    "task": "Normal Vs Abnormal X-ray Classification",
+    "input_size": [
+        224,
+        224,
+        3
+    ],
+    "classes": {
+        "0": "Normal",
+        "1": "Abnormal"
+    },
+    "prediction_threshold": 0.25,
+    "preprocessing": "DenseNet121 preprocess_input",
+    "framework": "TensorFlow / Keras",
+    "model_file": "mura_densenet121_final.keras"
+}

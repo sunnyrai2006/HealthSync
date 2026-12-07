@@ -1,0 +1,12 @@
+tensorflow
+numpy
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+pandas
+scikit-learn
+xgboost
+ultralytics
+requests
+python-dotenv
