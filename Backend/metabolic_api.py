@@ -243,11 +243,11 @@ def predict_metabolic(data: MetabolicData):
 # ==========================================
 
 if __name__ == "__main__":
+    import os
     import uvicorn
 
     uvicorn.run(
         app,
-        host="127.0.0.1",
-        port=8012,
-        reload=True,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8012)),
     )
