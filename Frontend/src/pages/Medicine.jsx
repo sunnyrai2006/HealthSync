@@ -16,9 +16,12 @@ import {
 import AppLayout from "../layouts/AppLayout";
 import PageHeading from "../components/PageHeading";
 
-const MEDICINE_API =
+// In production, set VITE_MEDICINE_API_URL in Vercel.
+// Localhost is used only while running the Vite development server.
+const MEDICINE_API = (
     import.meta.env.VITE_MEDICINE_API_URL ||
-    "http://127.0.0.1:8005";
+    (import.meta.env.DEV ? "http://127.0.0.1:8005" : "")
+).replace(/\/+$/, "");
 
 function InfoSection({ title, content }) {
     if (!content) return null;
@@ -180,6 +183,12 @@ export default function Medicine() {
         }
 
         try {
+            if (!MEDICINE_API) {
+                throw new Error(
+                    "Medicine API URL is not configured. Add VITE_MEDICINE_API_URL in Vercel."
+                );
+            }
+
             setLoading(true);
             setError("");
             setSearched(true);

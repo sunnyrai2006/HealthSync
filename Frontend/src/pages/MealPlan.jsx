@@ -32,13 +32,17 @@ import PageHeading from "../components/PageHeading";
 // API CONFIGURATION
 // ==========================================
 
-const NUTRITION_API =
+// Set both URLs in Vercel for Production and Preview.
+// Localhost fallbacks are used only during local Vite development.
+const NUTRITION_API = (
     import.meta.env.VITE_NUTRITION_API_URL ||
-    "http://127.0.0.1:8007";
+    (import.meta.env.DEV ? "http://127.0.0.1:8007" : "")
+).replace(/\/+$/, "");
 
-const MEAL_PLAN_API =
+const MEAL_PLAN_API = (
     import.meta.env.VITE_MEAL_PLAN_API_URL ||
-    "http://127.0.0.1:8008";
+    (import.meta.env.DEV ? "http://127.0.0.1:8008" : "")
+).replace(/\/+$/, "");
 
 // ==========================================
 // DAILY MEAL SCHEDULE
@@ -271,6 +275,12 @@ export default function MealPlan() {
         }
 
         try {
+            if (!NUTRITION_API) {
+                throw new Error(
+                    "Nutrition API URL is not configured. Add VITE_NUTRITION_API_URL in Vercel."
+                );
+            }
+
             setFoodLoading(true);
             setFoodError("");
             setFoods([]);
@@ -389,6 +399,12 @@ export default function MealPlan() {
         }
 
         try {
+            if (!MEAL_PLAN_API) {
+                throw new Error(
+                    "Meal Plan API URL is not configured. Add VITE_MEAL_PLAN_API_URL in Vercel."
+                );
+            }
+
             setMealLoading(true);
             setMealError("");
             setSaveMessage("");

@@ -16,9 +16,12 @@ import {
 import AppLayout from "../layouts/AppLayout";
 import PageHeading from "../components/PageHeading";
 
-const DISEASE_API =
+// In production, set VITE_DISEASE_API_URL in Vercel.
+// Localhost is used only while running the Vite development server.
+const DISEASE_API = (
     import.meta.env.VITE_DISEASE_API_URL ||
-    "http://127.0.0.1:8006";
+    (import.meta.env.DEV ? "http://127.0.0.1:8006" : "")
+).replace(/\/+$/, "");
 
 const conditions = [
     "Cataract",
@@ -136,6 +139,12 @@ export default function Disease() {
         }
 
         try {
+            if (!DISEASE_API) {
+                throw new Error(
+                    "Disease API URL is not configured. Add VITE_DISEASE_API_URL in Vercel."
+                );
+            }
+
             setLoading(true);
             setError("");
             setDiseases([]);
