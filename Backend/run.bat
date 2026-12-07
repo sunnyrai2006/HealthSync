@@ -3,6 +3,7 @@ title Multi Disease - API Launcher
 
 set "PYTHON=.venv\Scripts\python.exe"
 set "METABOLIC_PYTHON=metabolic_env\Scripts\python.exe"
+set "LIVER_PYTHON=liver_env\Scripts\python.exe"
 
 echo ==========================================
 echo       MULTI DISEASE API LAUNCHER
@@ -68,7 +69,13 @@ echo Starting Skin API...
 start "Skin API - 8010" /D "%~dp0" cmd /k "%PYTHON% -m uvicorn skin_api:app --host 127.0.0.1 --port 8010 --reload"
 
 echo Starting Liver API...
-start "Liver API - 8011" /D "%~dp0" cmd /k "%PYTHON% -m uvicorn liver_api:app --host 127.0.0.1 --port 8011 --reload"
+
+if exist "%LIVER_PYTHON%" (
+    start "Liver API - 8011" /D "%~dp0" cmd /k "%LIVER_PYTHON% -m uvicorn liver_api:app --host 127.0.0.1 --port 8011 --reload"
+) else (
+    echo WARNING: Liver Python environment not found!
+    echo Liver API was not started.
+)
 
 REM ==========================================
 REM METABOLIC API

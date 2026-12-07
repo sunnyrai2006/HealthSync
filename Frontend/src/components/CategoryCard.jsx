@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function CategoryCard({
     category,
@@ -28,12 +29,13 @@ export default function CategoryCard({
 
     if (link) {
         return (
-            <a
-                href="/screening"
+            <Link
+                to="/screening"
+                state={{ categoryName: name }}
                 className={`category-card ${tint}`}
             >
                 {content}
-            </a>
+            </Link>
         );
     }
 
