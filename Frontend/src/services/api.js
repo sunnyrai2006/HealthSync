@@ -31,6 +31,10 @@ const KIDNEY_API_URL = getApiUrl("VITE_KIDNEY_API_URL", 8009);
 const SKIN_API_URL = getApiUrl("VITE_SKIN_API_URL", 8010);
 const LIVER_API_URL = getApiUrl("VITE_LIVER_API_URL", 8011);
 const METABOLIC_API_URL = getApiUrl("VITE_METABOLIC_API_URL", 8012);
+const DISEASE_API_URL = getApiUrl("VITE_DISEASE_API_URL", 8006);
+const MEDICINE_API_URL = getApiUrl("VITE_MEDICINE_API_URL", 8005);
+const NUTRITION_API_URL = getApiUrl("VITE_NUTRITION_API_URL", 8007);
+const MEAL_PLAN_API_URL = getApiUrl("VITE_MEAL_PLAN_API_URL", 8008);
 
 
 // ==========================================
