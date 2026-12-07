@@ -388,3 +388,100 @@ export async function predictMetabolic(patientData) {
 
     return data;
 }
+
+
+// ==========================================
+// EXTERNAL API SERVICES
+// ==========================================
+
+async function externalApiRequest(url, options = {}) {
+    let response;
+
+    try {
+        response = await fetch(url, options);
+    } catch (error) {
+        console.error("External API network error:", url, error);
+        throw new Error(
+            `Could not connect to the API. Check its Render service, URL and CORS settings: ${url}`
+        );
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.detail ||
+            data.message ||
+            `API request failed with status ${response.status}`
+        );
+    }
+
+    return data;
+}
+
+// DISEASE INFORMATION — MedlinePlus
+export async function searchDisease(query) {
+    const params = new URLSearchParams({ q: query });
+
+    return externalApiRequest(
+        `${DISEASE_API_URL}/disease/search?${params}`
+    );
+}
+
+// MEDICINE INFORMATION — FDA openFDA
+export async function searchMedicine(query) {
+    const params = new URLSearchParams({ q: query });
+
+    return externalApiRequest(
+        `${MEDICINE_API_URL}/medicine/search?${params}`
+    );
+}
+
+// FOOD NUTRITION — USDA FoodData Central
+export async function searchNutrition(query) {
+    const params = new URLSearchParams({ q: query });
+
+    return externalApiRequest(
+        `${NUTRITION_API_URL}/nutrition/search?${params}`
+    );
+}
+
+export async function getFoodNutritionDetails(fdcId) {
+    return externalApiRequest(
+        `${NUTRITION_API_URL}/nutrition/food/${encodeURIComponent(fdcId)}`
+    );
+}
+
+// MEAL PLANNER — Spoonacular
+export async function generateMealPlan(mealPlanData) {
+    return externalApiRequest(
+        `${MEAL_PLAN_API_URL}/meal-plan/generate`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(mealPlanData),
+        }
+    );
+}
+
+// ==========================================
+// EXTERNAL API HEALTH CHECKS
+// ==========================================
+
+export async function checkDiseaseAPI() {
+    return externalApiRequest(`${DISEASE_API_URL}/health`);
+}
+
+export async function checkMedicineAPI() {
+    return externalApiRequest(`${MEDICINE_API_URL}/health`);
+}
+
+export async function checkNutritionAPI() {
+    return externalApiRequest(`${NUTRITION_API_URL}/health`);
+}
+
+export async function checkMealPlanAPI() {
+    return externalApiRequest(`${MEAL_PLAN_API_URL}/health`);
+}
