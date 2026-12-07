@@ -1,12 +1,37 @@
-const BONE_API_URL = "http://127.0.0.1:8000";
-const EYE_API_URL = "http://127.0.0.1:8001";
-const RESPIRATORY_API_URL = "http://127.0.0.1:8002";
-const DIABETES_API_URL = "http://127.0.0.1:8003";
-const DENTAL_API_URL = "http://127.0.0.1:8004";
-const KIDNEY_API_URL = "http://127.0.0.1:8009";
-const SKIN_API_URL = "http://127.0.0.1:8010";
-const LIVER_API_URL = "http://127.0.0.1:8011";
-const METABOLIC_API_URL = "http://127.0.0.1:8012";
+
+// ==========================================
+// HEALTHSYNC API CONFIGURATION
+// ==========================================
+
+// Uses Vercel environment variables in production.
+// Falls back to localhost during local development.
+
+const getApiUrl = (envName, localPort) => {
+    const configuredUrl = import.meta.env[envName];
+
+    if (configuredUrl) {
+        return configuredUrl.replace(/\/+$/, "");
+    }
+
+    if (import.meta.env.DEV) {
+        return `http://127.0.0.1:${localPort}`;
+    }
+
+    throw new Error(
+        `Missing environment variable: ${envName}`
+    );
+};
+
+const BONE_API_URL = getApiUrl("VITE_BONE_API_URL", 8000);
+const EYE_API_URL = getApiUrl("VITE_EYE_API_URL", 8001);
+const RESPIRATORY_API_URL = getApiUrl("VITE_RESPIRATORY_API_URL", 8002);
+const DIABETES_API_URL = getApiUrl("VITE_DIABETES_API_URL", 8003);
+const DENTAL_API_URL = getApiUrl("VITE_DENTAL_API_URL", 8004);
+const KIDNEY_API_URL = getApiUrl("VITE_KIDNEY_API_URL", 8009);
+const SKIN_API_URL = getApiUrl("VITE_SKIN_API_URL", 8010);
+const LIVER_API_URL = getApiUrl("VITE_LIVER_API_URL", 8011);
+const METABOLIC_API_URL = getApiUrl("VITE_METABOLIC_API_URL", 8012);
+
 
 // ==========================================
 // BONE & JOINT PREDICTION
